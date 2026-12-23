@@ -173,6 +173,19 @@ The ydlidar_ros2_driver internal parameters are in the launch file, they are lis
 | range_max     | float | Maximum Valid range.<br/>default: `16.0` |
 | frequency     | float | Set Scanning Frequency.<br/>default: `10.0` |
 | invalid_range_is_inf     | bool | Invalid Range is inf.<br/>true -- inf.<br/>false -- 0.0.<br/>default: `false` |
+| odom_topic     | string | Odometry used to tell whether the robot stands still. Empty: the scan is never restarted.<br/>default: empty |
+| busy_topic     | string | Latched `std_msgs/Bool`, true while the robot can start to move on its own. The scan is not restarted then. Empty: only the odometry counts.<br/>default: empty |
+| restart_loss     | float | Share of points lost to corrupted packets that restarts the scan once the robot is parked.<br/>default: `0.002` |
+| loss_window     | float | Time in seconds over which the share for `restart_loss` is averaged.<br/>default: `60.0` |
+| stop_loss     | float | Share of lost points that makes the scan unusable. `~/is_timeout` turns true and the scan restarts once the robot stands still.<br/>default: `0.2` |
+| stop_window     | float | Time in seconds over which the share for `stop_loss` is averaged.<br/>default: `5.0` |
+| parked_time     | float | Time in seconds the robot has to stand still to count as parked.<br/>default: `10.0` |
+| max_restarts     | int | Restarts allowed within `restart_period`.<br/>default: `3` |
+| restart_period     | float | Time in seconds.<br/>default: `3600.0` |
+
+The driver publishes `~/is_timeout` twice per second. It is true while there is no usable data, and silence means that the driver is not running.
+A restart of the scan while the robot is parked takes some seconds and is not reported, unless the robot starts to move or gets busy.
+
 More paramters details, see [here](details.md)
 
 ## Contact EAI
