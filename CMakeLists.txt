@@ -15,6 +15,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rmw REQUIRED)
+find_package(nav_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
@@ -24,13 +25,14 @@ find_package(backward_ros REQUIRED)
 
 ############## YDLIDAR SDK START#####################################
 #find ydlidar_sdk package
-find_package(ydlidar_sdk REQUIRED)
+find_package(ydlidar_sdk 1.2.19 REQUIRED)
 ############## YDLIDAR SDK END#####################################
 
 #Include directories
 include_directories(
   ${PROJECT_SOURCE_DIR}
   ${PROJECT_SOURCE_DIR}/src
+  ${PROJECT_SOURCE_DIR}/include
   ${YDLIDAR_SDK_INCLUDE_DIRS})
 
 #link library directories
@@ -46,6 +48,7 @@ add_executable(${PROJECT_NAME}_node
 #--------------------------------------------------------------------------------------
 ament_target_dependencies(${PROJECT_NAME}_node
     "rclcpp"
+    "nav_msgs"
     "sensor_msgs"
     "std_msgs"
     "visualization_msgs"
@@ -86,6 +89,8 @@ install(DIRECTORY launch params startup config
 if(BUILD_TESTING)
     find_package(ament_lint_auto REQUIRED)
     ament_lint_auto_find_test_dependencies()
+    find_package(ament_cmake_gtest REQUIRED)
+    ament_add_gtest(test_scan_health test/test_scan_health.cpp)
 endif()
 
 ament_package()
